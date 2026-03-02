@@ -1,0 +1,32 @@
+?php
+session_start();
+
+$produtos = [
+    1 => ["nome" => "Camisa Polo", "preco" => 79.90],
+    2 => ["nome" => "Tênis Esportivo", "preco" => 199.90],
+    3 => ["nome" => "Relógio Casual", "preco" => 149.90]
+];
+
+if (isset($_GET['add'])) {
+    $id = $_GET['add'];
+    $_SESSION['carrinho'][$id] = ($_SESSION['carrinho'][$id] ?? 0) + 1;
+    header("Location: carrinho.php");
+}
+?>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mini Loja Virtual</title>
+</head>
+<body>
+
+<h2>🛍️ Produtos</h2>
+
+<?php foreach ($produtos as $id => $produto): ?>
+    <div style="margin-bottom:20px;">
+        <strong><?= $produto['nome'] ?></strong><br>
+        R$ <?= number_format($produto['preco'], 2, ',', '.') ?><br>
+        <a href="?add=<?= $id ?>">Adicionar ao carrinho</a>
+    </div>
+<?php endforeach; ?>
